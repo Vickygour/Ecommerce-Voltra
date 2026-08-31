@@ -1,0 +1,13 @@
+services:
+  voltra-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: voltra-nextjs:latest
+    container_name: voltra-nextjs
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    restart: unless-stopped
